@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Disease Predictor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <header class="header">
+            <div class="logo">❤️</div>
+
+            <div>
+                <h1>Heart Disease Predictor</h1>
+                <p>Machine Learning Based Prediction System</p>
+            </div>
+        </header>
+
+
+        <main class="card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Patient Information</h2>
+                    <p>Enter the patient's information below</p>
+                </div>
+
+                <span class="badge">Random Forest</span>
+            </div>
+
+
+            <form id="predictionForm">
+
+                <!-- BASIC INFORMATION -->
+
+                <div class="section-title">
+                    <span>01</span>
+                    Basic Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label for="age">Age</label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            min="29"
+                            max="77"
+                            placeholder="e.g. 55"
+                            required
+                        >
+
+                        <small>Dataset range: 29 – 77 years</small>
+
+                        <span class="error" id="ageError"></span>
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="sex">Sex</label>
+
+                        <select id="sex">
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+
+                        <small>0 = Female · 1 = Male</small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="cp">Chest Pain Type</label>
+
+                        <select id="cp">
+
+                            <option value="1">
+                                1 · Typical Angina
+                            </option>
+
+                            <option value="2">
+                                2 · Atypical Angina
+                            </option>
+
+                            <option value="3">
+                                3 · Non-anginal Pain
+                            </option>
+
+                            <option value="4">
+                                4 · Asymptomatic
+                            </option>
+
+                        </select>
+
+                        <small>Dataset categories: 1 – 4</small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="trestbps">
+                            Resting Blood Pressure
+                        </label>
+
+                        <input
+                            type="number"
+                            id="trestbps"
+                            min="94"
+                            max="200"
+                            placeholder="e.g. 140"
+                            required
+                        >
+
+                        <small>Dataset range: 94 – 200 mmHg</small>
+
+                        <span class="error" id="trestbpsError"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HEART MEASUREMENTS -->
+
+                <div class="section-title">
+                    <span>02</span>
+                    Heart Measurements
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+
+                        <label for="chol">
+                            Cholesterol
+                        </label>
+
+                        <input
+                            type="number"
+                            id="chol"
+                            min="126"
+                            max="564"
+                            placeholder="e.g. 250"
+                            required
+                        >
+
+                        <small>Dataset range: 126 – 564 mg/dL</small>
+
+                        <span class="error" id="cholError"></span>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="thalach">
+                            Maximum Heart Rate
+                        </label>
+
+                        <input
+                            type="number"
+                            id="thalach"
+                            min="71"
+                            max="202"
+                            placeholder="e.g. 150"
+                            required
+                        >
+
+                        <small>Dataset range: 71 – 202 bpm</small>
+
+                        <span class="error" id="thalachError"></span>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="oldpeak">
+                            Oldpeak
+                        </label>
+
+                        <input
+                            type="number"
+                            id="oldpeak"
+                            min="0"
+                            max="6.2"
+                            step="0.1"
+                            placeholder="e.g. 1.2"
+                            required
+                        >
+
+                        <small>Dataset range: 0 – 6.2</small>
+
+                        <span class="error" id="oldpeakError"></span>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="exang">
+                            Exercise Induced Angina
+                        </label>
+
+                        <select id="exang">
+
+                            <option value="0">
+                                No
+                            </option>
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                        </select>
+
+                        <small>0 = No · 1 = Yes</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CLINICAL FEATURES -->
+
+                <div class="section-title">
+                    <span>03</span>
+                    Clinical Features
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+
+                        <label for="fbs">
+                            Fasting Blood Sugar
+                        </label>
+
+                        <select id="fbs">
+
+                            <option value="0">
+                                No
+                            </option>
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                        </select>
+
+                        <small>0 = ≤ 120 mg/dL · 1 = &gt; 120 mg/dL</small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="restecg">
+                            Resting ECG
+                        </label>
+
+                        <select id="restecg">
+
+                            <option value="0">
+                                0 · Normal
+                            </option>
+
+                            <option value="1">
+                                1 · ST-T Wave Abnormality
+                            </option>
+
+                            <option value="2">
+                                2 · LV Hypertrophy
+                            </option>
+
+                        </select>
+
+                        <small>Dataset categories: 0 – 2</small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="slope">
+                            ST Segment Slope
+                        </label>
+
+                        <select id="slope">
+
+                            <option value="1">
+                                1 · Upsloping
+                            </option>
+
+                            <option value="2">
+                                2 · Flat
+                            </option>
+
+                            <option value="3">
+                                3 · Downsloping
+                            </option>
+
+                        </select>
+
+                        <small>Dataset categories: 1 – 3</small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="ca">
+                            Number of Major Vessels (CA)
+                        </label>
+
+                        <select id="ca">
+
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+
+                        </select>
+
+                        <small>Dataset categories: 0 – 3</small>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="thal">
+                            Thalassemia
+                        </label>
+
+                        <select id="thal">
+
+                            <option value="3">
+                                3 · Normal
+                            </option>
+
+                            <option value="6">
+                                6 · Fixed Defect
+                            </option>
+
+                            <option value="7">
+                                7 · Reversible Defect
+                            </option>
+
+                        </select>
+
+                        <small>Dataset categories: 3, 6, 7</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="notice">
+                    <span>💡</span>
+
+                    <p>
+                        Values shown above represent the ranges/categories
+                        used by the heart-disease dataset. They are
+                        <strong>not medical reference ranges</strong>.
+                    </p>
+                </div>
+
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        class="predict-btn"
+                        id="predictBtn"
+                    >
+                        <span>🔍</span>
+                        Predict Heart Disease
+                    </button>
+
+                    <button
+                        type="button"
+                        class="reset-btn"
+                        id="resetBtn"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- LOADING -->
+
+            <div
+                id="loading"
+                class="loading hidden"
+            >
+                <div class="spinner"></div>
+                <p>Analyzing patient data...</p>
+            </div>
+
+
+            <!-- RESULT -->
+
+            <div
+                id="result"
+                class="result hidden"
+            >
+
+                <div class="result-icon" id="resultIcon">
+                    ✓
+                </div>
+
+                <div class="result-content">
+
+                    <span class="result-label">
+                        Prediction Result
+                    </span>
+
+                    <h2 id="resultTitle"></h2>
+
+                    <div class="probability-row">
+
+                        <span>
+                            Model Probability
+                        </span>
+
+                        <strong id="probability">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress">
+                        <div
+                            id="progressBar"
+                            class="progress-bar"
+                        ></div>
+                    </div>
+
+                    <p class="result-note">
+                        This prediction is generated by the machine
+                        learning model and should not be used as a
+                        medical diagnosis.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <footer>
+            <p>
+                Machine Learning Project · Random Forest Classifier
+            </p>
+        </footer>
+
+    </div>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
